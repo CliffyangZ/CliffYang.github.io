@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental X-ray Measurement & LLM Education System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:      #080808;
+      --bg-2:    #0d0d0d;
+      --bg-3:    #161616;
+      --fg:      #f5f5f5;
+      --fg-2:    #c8c8c8;
+      --fg-3:    #9a9a9a;
+      --border:  #2a2a2a;
+      --border-2:#444;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+    }
+
+    body.light {
+      --bg:      #f8f6f1;
+      --bg-2:    #f2efe8;
+      --bg-3:    #ebe7dd;
+      --fg:      #111;
+      --fg-2:    #333;
+      --fg-3:    #666;
+      --border:  #ddd8cc;
+      --border-2:#ccc5b5;
+    }
+
+    .proj-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.light .proj-topbar { background: rgba(248,246,241,0.95); }
+
+    .proj-nav { display: flex; gap: 1.4rem; margin-left: auto; margin-right: 1.6rem; }
+    .proj-nav a { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); text-decoration: none; }
+    .proj-nav a:hover { color: var(--fg); }
+    @media (max-width: 640px) { .proj-nav { display: none; } }
+
+    .proj-cover { display: block; width: 100%; aspect-ratio: 2/1; object-fit: cover; image-rendering: pixelated; border: 1px solid var(--border-2); margin: 0 0 2rem; }
+    .proj-fig { margin: 1rem 0 0; }
+    .proj-fig img { display: block; width: 100%; max-height: 480px; object-fit: contain; background: #121212; border-radius: 6px; }
+    .proj-fig figcaption { font-size: 0.8rem; color: var(--fg-3); margin-top: 0.5rem; }
+
+
+    /* ── Research-paper look ── */
+    .proj-content { max-width: 680px; counter-reset: sec fig; }
+    .proj-header { text-align: center; margin-bottom: 2rem; }
+    .proj-title { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-weight: 600; text-align: center; line-height: 1.25; }
+    .proj-status { justify-content: center; font-style: italic; }
+    .proj-tags { justify-content: center; gap: 0; margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--fg-3); }
+    .proj-tags::before { content: "Keywords: "; font-style: italic; margin-right: 0.4rem; }
+    .proj-tags .tag { border: none; background: none; padding: 0; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: var(--fg-3); }
+    .proj-tags .tag + .tag::before { content: " · "; white-space: pre; }
+    .proj-subtitle { font-family: Georgia, 'Times New Roman', serif; text-align: justify; font-size: 0.98rem; line-height: 1.7; margin: 1.6rem 0 0; padding: 0 1.2rem; }
+    .proj-subtitle::before { content: "Abstract. "; font-weight: 700; font-style: italic; }
+    :lang(zh) .proj-subtitle::before, html[lang="zh-Hant"] .proj-subtitle::before { content: "摘要　"; font-style: normal; }
+    :lang(zh) .proj-tags::before, html[lang="zh-Hant"] .proj-tags::before { content: "關鍵字："; font-style: normal; }
+    .orn { display: none !important; }
+    .proj-section h2 { counter-increment: sec; font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .proj-section h2::before { content: counter(sec) ".  "; }
+    .proj-section p, .proj-section li { font-family: Georgia, 'Times New Roman', serif; text-align: justify; hyphens: auto; }
+    .proj-fig { counter-increment: fig; }
+    .proj-fig img { background: #fff; border: 1px solid var(--border); border-radius: 0; }
+    .proj-fig figcaption { font-family: Georgia, 'Times New Roman', serif; text-align: center; font-size: 0.85rem; }
+    .proj-fig figcaption::before { content: "Figure " counter(fig) ". "; font-weight: 700; }
+    :lang(zh) .proj-fig figcaption::before { content: "圖 " counter(fig) "　"; }
+    .proj-breadcrumb { white-space: nowrap; min-width: 0; letter-spacing: 0.08em; font-size: 0.78rem; }
+    .proj-breadcrumb > span:last-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .proj-close { white-space: nowrap; flex-shrink: 0; }
+    .proj-nav { flex-shrink: 0; gap: 1.1rem; }
+    .proj-nav a { white-space: nowrap; }
+    .proj-topbar { gap: 0.8rem; padding-left: 1.4rem; padding-right: 1.4rem; }
+
+    .proj-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+    }
+
+    .proj-breadcrumb a {
+      color: var(--fg-3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .proj-breadcrumb a:hover { color: var(--fg-2); }
+    .proj-breadcrumb-sep { opacity: 0.4; }
+
+    .proj-close {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--fg-3);
+      cursor: pointer;
+      padding: 0.3rem 0.8rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .proj-close:hover { color: var(--fg); border-color: var(--fg-2); }
+
+    .proj-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 5rem;
+    }
+
+    .proj-header { margin-bottom: 2.5rem; }
+
+    .proj-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.45rem;
+    }
+
+    .proj-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.20rem;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 0.8rem;
+    }
+
+    .proj-subtitle {
+      font-size: 1.06rem;
+      color: var(--fg-2);
+      line-height: 1.7;
+    }
+
+    .orn {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.4rem 0;
+      color: var(--fg-3);
+      opacity: 0.35;
+    }
+    .orn-line { flex: 1; height: 1px; background: currentColor; }
+
+    .proj-section { margin-bottom: 2.4rem; }
+
+    .proj-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 0.9rem;
+      color: var(--fg);
+    }
+
+    .proj-section p {
+      font-size: 1.02rem;
+      color: var(--fg-2);
+      line-height: 1.85;
+      margin-bottom: 0.75rem;
+    }
+
+    .proj-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .proj-section ul li {
+      font-size: 1.00rem;
+      color: var(--fg-2);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    .proj-section ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--fg-3);
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    .tech-item {
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      padding: 0.7rem 0.9rem;
+      position: relative;
+    }
+
+    .tech-item::before {
+      content: '';
+      position: absolute;
+      top: 4px; left: 4px;
+      width: 8px; height: 8px;
+      border-top: 1px solid var(--fg-3);
+      border-left: 1px solid var(--fg-3);
+    }
+
+    .tech-item-name {
+      font-size: 0.86rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-2);
+    }
+
+    .tech-item-role {
+      font-size: 0.78rem;
+      color: var(--fg-3);
+      margin-top: 0.2rem;
+    }
+
+    /* math formula block */
+    .formula-block {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--fg-3);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--fg-2);
+      overflow-x: auto;
+    }
+
+    .proj-links { display: flex; gap: 0.9rem; margin-top: 0.5rem; flex-wrap: wrap; }
+
+    .proj-ext-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.82rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .proj-ext-link:hover { color: var(--fg); border-color: var(--fg-2); }
+
+    .proj-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-3);
+      margin-bottom: 0.6rem;
+    }
+
+    .status-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #88aaff;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="light">
+
+<div class="proj-topbar">
+  <div class="proj-breadcrumb">
+    <a href="../index.html">Cliff Yang</a>
+    <span class="proj-breadcrumb-sep">›</span>
+    <span data-zh="專案">Projects</span>
+    <span class="proj-breadcrumb-sep">›</span>
+    <span>Dental X-ray Measurement & LLM Education System</span>
+  </div>
+  <nav class="proj-nav" aria-label="Sections">
+    <a href="../index.html#about" data-nav="#about" data-zh="關於">About</a>
+    <a href="../index.html#projects" data-nav="#projects" data-zh="專案">Projects</a>
+    <a href="../index.html#news" data-nav="#news" data-zh="新聞">News</a>
+  </nav>
+  <button class="proj-close" id="close-btn" data-zh="關閉 ✕">Close ✕</button>
+</div>
+
+<div class="proj-content">
+
+  <img class="proj-cover" src="../assets/covers/dental.svg" alt="">
+
+  <div class="proj-header">
+    <div class="proj-tags"><span class="tag">Medical Imaging</span><span class="tag">Segmentation</span><span class="tag">LLM / RAG</span><span class="tag">Python</span></div>
+    <div class="proj-status">
+      <span class="status-dot"></span>
+      <span data-zh="進行中">In Progress</span>
+    </div>
+    <h1 class="proj-title" data-zh="牙科 X 光自動量測與 LLM 衛教系統">Dental X-ray Measurement & LLM Education System</h1>
+    <p class="proj-subtitle" data-zh="在根尖片 X 光上自動量測牙齒冠根比（CRR），並結合 RAG 與 LLM 知識庫，產生衛教說明。">Automatic measurement of the crown-root ratio (CRR) on periapical dental X-rays, combined with a RAG-based LLM that explains the result to patients.</p>
+  </div>
+
+
+  <div class="orn" aria-hidden="true">
+    <div class="orn-line"></div>
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1 L8 6 L13 7 L8 8 L7 13 L6 8 L1 7 L6 6 Z"/></svg>
+    <div class="orn-line"></div>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="目標">Goal</h2>
+    <p data-zh="冠根比是牙冠與牙根長度的比值，是評估牙齒狀況的指標。本團隊專案（團隊「賣牙糖」，桃園之星 × 創天下競賽）希望自動量測冠根比，再透過檢索增強生成（RAG）把結果轉成衛教內容。">The crown-root ratio compares the length of the crown to the length of the root and is used when assessing a tooth. This team project (team 「賣牙糖」, Taoyuan Star × Chuangtian Competition) measures it automatically, then turns the result into patient education through retrieval-augmented generation.</p>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="量測方法">Measurement Method</h2>
+    <p data-zh="由分割結果取得牙齒輪廓，以質心與 PCA 長軸找出牙冠與牙根端點，作為冠根比計算的基礎。">From the segmentation result, the tooth contour is taken, and its centroid and the principal (PCA) long axis are used to find the crown-side and root-side endpoints. These endpoints are the basis for computing CRR.</p>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="模型比較">Model Comparison</h2>
+    <ul>
+      <li data-zh="YOLO 偵測">YOLO detection</li>
+      <li data-zh="U-Net 系列、YOLO-seg、Mask R-CNN 分割">U-Net family, YOLO-seg and Mask R-CNN for segmentation</li>
+      <li data-zh="以多個隨機種子評估">Evaluated across multiple random seeds</li>
+    </ul>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="進度">Status</h2>
+    <p data-zh="進行中，量測結果尚未與牙醫標註做準確度驗證。">Still in progress. The measurement has not yet been validated against clinician annotations.</p>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="連結">Links</h2>
+    <div class="proj-links">
+      <a href="https://github.com/CliffyangZ/CRR-Research" target="_blank" rel="noopener" class="proj-ext-link">CRR-Research →</a>
+      <a href="https://github.com/CliffyangZ/PA_Xray_ML" target="_blank" rel="noopener" class="proj-ext-link">PA_Xray_ML →</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const closeBtn = document.getElementById('close-btn');
+  const inIframe = window.self !== window.top;
+
+  document.querySelectorAll('.proj-nav a').forEach(a => a.addEventListener('click', e => {
+    if (inIframe) { e.preventDefault(); window.parent.postMessage('nav:' + a.dataset.nav, '*'); }
+    else { a.target = '_self'; }
+  }));
+  closeBtn.addEventListener('click', () => {
+    if (inIframe) {
+      window.parent.postMessage('proj-close', '*');
+    } else {
+      history.length > 1 ? history.back() : (window.location.href = '../index.html');
+    }
+  });
+
+  if (inIframe) {
+    window.addEventListener('message', e => {
+      if (e.data === 'theme:light') document.body.classList.add('light');
+      if (e.data === 'theme:dark')  document.body.classList.remove('light');
+    });
+    window.parent.postMessage('proj-ready', '*');
+  }
+
+/* ── LANGUAGE (EN / 中文) ─────────────────────────────────────── */
+function applyLang(lang) {
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+  });
+}
+
+  (function () {
+    let lang = 'en';
+    try { lang = localStorage.getItem('lang') || 'en'; } catch (_) {}
+    applyLang(lang);
+    window.addEventListener('message', e => {
+      if (e.data === 'lang:zh') applyLang('zh');
+      if (e.data === 'lang:en') applyLang('en');
+    });
+  })();
+</script>
+</body>
+</html>

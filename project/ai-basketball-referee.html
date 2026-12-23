@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI Basketball Referee — Cliff Yang</title>
+  <title>AI Basketball Referee</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
@@ -11,11 +11,11 @@
       --bg:      #080808;
       --bg-2:    #0d0d0d;
       --bg-3:    #161616;
-      --fg:      #efefef;
-      --fg-2:    #999;
-      --fg-3:    #515151;
-      --border:  #1c1c1c;
-      --border-2:#2c2c2c;
+      --fg:      #f5f5f5;
+      --fg-2:    #c8c8c8;
+      --fg-3:    #9a9a9a;
+      --border:  #2a2a2a;
+      --border-2:#444;
     }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,7 +24,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: 'Inter', sans-serif;
-      font-weight: 300;
+      font-weight: 400;
       min-height: 100vh;
     }
 
@@ -32,14 +32,13 @@
       --bg:      #f8f6f1;
       --bg-2:    #f2efe8;
       --bg-3:    #ebe7dd;
-      --fg:      #1c1c1c;
-      --fg-2:    #555;
-      --fg-3:    #999;
+      --fg:      #111;
+      --fg-2:    #333;
+      --fg-3:    #666;
       --border:  #ddd8cc;
       --border-2:#ccc5b5;
     }
 
-    /* top bar */
     .proj-topbar {
       position: sticky;
       top: 0;
@@ -56,11 +55,51 @@
 
     body.light .proj-topbar { background: rgba(248,246,241,0.95); }
 
+    .proj-nav { display: flex; gap: 1.4rem; margin-left: auto; margin-right: 1.6rem; }
+    .proj-nav a { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); text-decoration: none; }
+    .proj-nav a:hover { color: var(--fg); }
+    @media (max-width: 640px) { .proj-nav { display: none; } }
+
+    .proj-cover { display: block; width: 100%; aspect-ratio: 2/1; object-fit: cover; image-rendering: pixelated; border: 1px solid var(--border-2); margin: 0 0 2rem; }
+    .proj-fig { margin: 1rem 0 0; }
+    .proj-fig img { display: block; width: 100%; max-height: 480px; object-fit: contain; background: #121212; border-radius: 6px; }
+    .proj-fig figcaption { font-size: 0.8rem; color: var(--fg-3); margin-top: 0.5rem; }
+
+
+    /* ── Research-paper look ── */
+    .proj-content { max-width: 680px; counter-reset: sec fig; }
+    .proj-header { text-align: center; margin-bottom: 2rem; }
+    .proj-title { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; font-weight: 600; text-align: center; line-height: 1.25; }
+    .proj-status { justify-content: center; font-style: italic; }
+    .proj-tags { justify-content: center; gap: 0; margin: 1.2rem 0 0; font-size: 0.85rem; color: var(--fg-3); }
+    .proj-tags::before { content: "Keywords: "; font-style: italic; margin-right: 0.4rem; }
+    .proj-tags .tag { border: none; background: none; padding: 0; font-size: 0.85rem; letter-spacing: 0; text-transform: none; color: var(--fg-3); }
+    .proj-tags .tag + .tag::before { content: " · "; white-space: pre; }
+    .proj-subtitle { font-family: Georgia, 'Times New Roman', serif; text-align: justify; font-size: 0.98rem; line-height: 1.7; margin: 1.6rem 0 0; padding: 0 1.2rem; }
+    .proj-subtitle::before { content: "Abstract. "; font-weight: 700; font-style: italic; }
+    :lang(zh) .proj-subtitle::before, html[lang="zh-Hant"] .proj-subtitle::before { content: "摘要　"; font-style: normal; }
+    :lang(zh) .proj-tags::before, html[lang="zh-Hant"] .proj-tags::before { content: "關鍵字："; font-style: normal; }
+    .orn { display: none !important; }
+    .proj-section h2 { counter-increment: sec; font-family: Georgia, 'Times New Roman', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+    .proj-section h2::before { content: counter(sec) ".  "; }
+    .proj-section p, .proj-section li { font-family: Georgia, 'Times New Roman', serif; text-align: justify; hyphens: auto; }
+    .proj-fig { counter-increment: fig; }
+    .proj-fig img { background: #fff; border: 1px solid var(--border); border-radius: 0; }
+    .proj-fig figcaption { font-family: Georgia, 'Times New Roman', serif; text-align: center; font-size: 0.85rem; }
+    .proj-fig figcaption::before { content: "Figure " counter(fig) ". "; font-weight: 700; }
+    :lang(zh) .proj-fig figcaption::before { content: "圖 " counter(fig) "　"; }
+    .proj-breadcrumb { white-space: nowrap; min-width: 0; letter-spacing: 0.08em; font-size: 0.78rem; }
+    .proj-breadcrumb > span:last-child { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .proj-close { white-space: nowrap; flex-shrink: 0; }
+    .proj-nav { flex-shrink: 0; gap: 1.1rem; }
+    .proj-nav a { white-space: nowrap; }
+    .proj-topbar { gap: 0.8rem; padding-left: 1.4rem; padding-right: 1.4rem; }
+
     .proj-breadcrumb {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      font-size: 0.7rem;
+      font-size: 0.84rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--fg-3);
@@ -72,7 +111,6 @@
       transition: color 0.2s;
     }
     .proj-breadcrumb a:hover { color: var(--fg-2); }
-
     .proj-breadcrumb-sep { opacity: 0.4; }
 
     .proj-close {
@@ -81,7 +119,7 @@
       color: var(--fg-3);
       cursor: pointer;
       padding: 0.3rem 0.8rem;
-      font-size: 0.65rem;
+      font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       font-family: 'Inter', sans-serif;
@@ -89,16 +127,13 @@
     }
     .proj-close:hover { color: var(--fg); border-color: var(--fg-2); }
 
-    /* content */
     .proj-content {
       max-width: 720px;
       margin: 0 auto;
       padding: 3.5rem 2rem 5rem;
     }
 
-    .proj-header {
-      margin-bottom: 2.5rem;
-    }
+    .proj-header { margin-bottom: 2.5rem; }
 
     .proj-tags {
       display: flex;
@@ -108,7 +143,7 @@
     }
 
     .tag {
-      font-size: 0.6rem;
+      font-size: 0.78rem;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--fg-3);
@@ -118,19 +153,18 @@
 
     .proj-title {
       font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
+      font-size: 2.20rem;
       font-weight: 400;
       line-height: 1.2;
       margin-bottom: 0.8rem;
     }
 
     .proj-subtitle {
-      font-size: 0.88rem;
+      font-size: 1.06rem;
       color: var(--fg-2);
       line-height: 1.7;
     }
 
-    /* ornament divider */
     .orn {
       display: flex;
       align-items: center;
@@ -140,9 +174,7 @@
       opacity: 0.35;
     }
     .orn-line { flex: 1; height: 1px; background: currentColor; }
-    .orn svg { flex-shrink: 0; }
 
-    /* body sections */
     .proj-section { margin-bottom: 2.4rem; }
 
     .proj-section h2 {
@@ -154,7 +186,7 @@
     }
 
     .proj-section p {
-      font-size: 0.85rem;
+      font-size: 1.02rem;
       color: var(--fg-2);
       line-height: 1.85;
       margin-bottom: 0.75rem;
@@ -168,7 +200,7 @@
     }
 
     .proj-section ul li {
-      font-size: 0.83rem;
+      font-size: 1.00rem;
       color: var(--fg-2);
       padding-left: 1.2rem;
       position: relative;
@@ -182,7 +214,6 @@
       color: var(--fg-3);
     }
 
-    /* tech stack grid */
     .tech-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -207,31 +238,39 @@
     }
 
     .tech-item-name {
-      font-size: 0.72rem;
+      font-size: 0.86rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--fg-2);
     }
 
     .tech-item-role {
-      font-size: 0.65rem;
+      font-size: 0.78rem;
       color: var(--fg-3);
       margin-top: 0.2rem;
     }
 
-    /* links */
-    .proj-links {
-      display: flex;
-      gap: 0.9rem;
-      margin-top: 0.5rem;
-      flex-wrap: wrap;
+    /* math formula block */
+    .formula-block {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--fg-3);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--fg-2);
+      overflow-x: auto;
     }
+
+    .proj-links { display: flex; gap: 0.9rem; margin-top: 0.5rem; flex-wrap: wrap; }
 
     .proj-ext-link {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.68rem;
+      font-size: 0.82rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--fg-3);
@@ -242,12 +281,11 @@
     }
     .proj-ext-link:hover { color: var(--fg); border-color: var(--fg-2); }
 
-    /* status badge */
     .proj-status {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.63rem;
+      font-size: 0.78rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--fg-3);
@@ -257,107 +295,96 @@
     .status-dot {
       width: 5px; height: 5px;
       border-radius: 50%;
-      background: #4a9;
+      background: #88aaff;
       flex-shrink: 0;
     }
   </style>
 </head>
-<body>
+<body class="light">
 
 <div class="proj-topbar">
   <div class="proj-breadcrumb">
     <a href="../index.html">Cliff Yang</a>
     <span class="proj-breadcrumb-sep">›</span>
-    <span>Projects</span>
+    <span data-zh="專案">Projects</span>
     <span class="proj-breadcrumb-sep">›</span>
     <span>AI Basketball Referee</span>
   </div>
-  <button class="proj-close" id="close-btn">Close ✕</button>
+  <nav class="proj-nav" aria-label="Sections">
+    <a href="../index.html#about" data-nav="#about" data-zh="關於">About</a>
+    <a href="../index.html#projects" data-nav="#projects" data-zh="專案">Projects</a>
+    <a href="../index.html#news" data-nav="#news" data-zh="新聞">News</a>
+  </nav>
+  <button class="proj-close" id="close-btn" data-zh="關閉 ✕">Close ✕</button>
 </div>
 
 <div class="proj-content">
 
+  <img class="proj-cover" src="../assets/covers/basketball.svg" alt="">
+
   <div class="proj-header">
-    <div class="proj-tags">
-      <span class="tag">AI</span>
-      <span class="tag">Python</span>
-      <span class="tag">PyTorch</span>
-      <span class="tag">Computer Vision</span>
-    </div>
+    <div class="proj-tags"><span class="tag">AI</span><span class="tag">Computer Vision</span><span class="tag">Python</span><span class="tag">OpenVINO</span></div>
     <div class="proj-status">
       <span class="status-dot"></span>
-      In Progress
+      <span data-zh="2025 · 已完成">2025 · Completed</span>
     </div>
-    <h1 class="proj-title">AI Basketball Referee</h1>
-    <p class="proj-subtitle">An AI-powered system that uses computer vision and deep learning to automatically detect foul calls and violations in basketball games in real time.</p>
+    <h1 class="proj-title" data-zh="AI 籃球裁判系統">AI Basketball Referee</h1>
+    <p class="proj-subtitle" data-zh="即時偵測並追蹤籃球與球員，計算步數、運球與進球，並判斷持球與走步違例的系統。">A real-time system that detects and tracks the ball and players in basketball games, counts steps, dribbles and shots, and flags holding and travelling violations.</p>
   </div>
+
 
   <div class="orn" aria-hidden="true">
     <div class="orn-line"></div>
-    <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor">
-      <path d="M7 1 L8 6 L13 7 L8 8 L7 13 L6 8 L1 7 L6 6 Z"/>
-    </svg>
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor"><path d="M7 1 L8 6 L13 7 L8 8 L7 13 L6 8 L1 7 L6 6 Z"/></svg>
     <div class="orn-line"></div>
   </div>
 
   <div class="proj-section">
-    <h2>Overview</h2>
-    <p>Basketball referees make split-second decisions in high-pressure environments — and they sometimes get it wrong. This project explores whether a trained neural network can replicate (and potentially surpass) human referee judgment by analyzing video frames to detect common violations: traveling, double-dribbling, out-of-bounds, and contact fouls.</p>
-    <p>The system uses a multi-stage pipeline: object detection for player tracking, pose estimation for body position analysis, and a temporal classifier trained on labeled foul sequences to make final calls.</p>
+    <h2 data-zh="問題">Problem</h2>
+    <p data-zh="校園與社區籃球賽幾乎沒有科技輔助，人工判決易生爭議，因此做了能即時輔助判決的系統。">Campus and community basketball games rarely have technical assistance, and manual calls often cause disputes. This project builds a system that supports referees in real time.</p>
   </div>
 
   <div class="proj-section">
-    <h2>Key Components</h2>
+    <h2 data-zh="方法">Approach</h2>
+    <p data-zh="以 YOLOv8 偵測球與球員，ByteTrack 搭配 Kalman 濾波（含重力項），在快速移動與短暫遮擋時維持目標身分，再結合姿態估計進行計數與規則判斷。">YOLOv8 detects the ball and players, and ByteTrack with a Kalman filter (including a gravity term) keeps each target's identity during fast movement and short occlusions. Pose estimation then feeds the counting and rule logic.</p>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="功能">Features</h2>
     <ul>
-      <li>Real-time player detection and bounding box tracking via YOLOv8</li>
-      <li>Pose keypoint extraction with MediaPipe for joint angle analysis</li>
-      <li>Temporal sequence classifier using LSTM to capture motion context across frames</li>
-      <li>Custom dataset pipeline for labeling game footage with violation annotations</li>
+      <li data-zh="即時計算步數、運球與進球">Real-time step, dribble and shot counting</li>
+      <li data-zh="判斷持球與走步違例">Ball-holding and travelling violation detection</li>
+      <li data-zh="以 Flet 建立桌面應用，使用 OpenVINO 加速，並以 Docker 封裝">Desktop app built with Flet, optimized with OpenVINO, and packaged with Docker</li>
     </ul>
   </div>
 
   <div class="proj-section">
-    <h2>Tech Stack</h2>
-    <div class="tech-grid">
-      <div class="tech-item">
-        <div class="tech-item-name">Python</div>
-        <div class="tech-item-role">Core language</div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-item-name">PyTorch</div>
-        <div class="tech-item-role">Model training</div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-item-name">YOLOv8</div>
-        <div class="tech-item-role">Object detection</div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-item-name">MediaPipe</div>
-        <div class="tech-item-role">Pose estimation</div>
-      </div>
-      <div class="tech-item">
-        <div class="tech-item-name">OpenCV</div>
-        <div class="tech-item-role">Video processing</div>
-      </div>
-    </div>
+    <h2 data-zh="我的角色">My Role</h2>
+    <p data-zh="負責影像辨識與系統整合。">Image recognition and system integration.</p>
   </div>
 
   <div class="proj-section">
-    <h2>Links</h2>
+    <h2 data-zh="獲獎">Recognition</h2>
+    <p data-zh="中原大學 × Intel × ASUS AI PC OpenVINO 應用專題競賽：最佳創意獎、特優金獎。">Best Creativity Award and Gold Prize at the CYCU × Intel × ASUS AI PC OpenVINO application competition.</p>
+  </div>
+
+  <div class="proj-section">
+    <h2 data-zh="連結">Links</h2>
     <div class="proj-links">
-      <a href="https://github.com/CliffyangZ" target="_blank" rel="noopener" class="proj-ext-link">
-        GitHub →
-      </a>
+      <a href="https://github.com/CliffyangZ/AI-Baskeetball-Referee" target="_blank" rel="noopener" class="proj-ext-link">GitHub →</a>
     </div>
   </div>
 
 </div>
 
 <script>
-  /* Close button: back if direct visit, postMessage if in iframe */
   const closeBtn = document.getElementById('close-btn');
   const inIframe = window.self !== window.top;
 
+  document.querySelectorAll('.proj-nav a').forEach(a => a.addEventListener('click', e => {
+    if (inIframe) { e.preventDefault(); window.parent.postMessage('nav:' + a.dataset.nav, '*'); }
+    else { a.target = '_self'; }
+  }));
   closeBtn.addEventListener('click', () => {
     if (inIframe) {
       window.parent.postMessage('proj-close', '*');
@@ -366,7 +393,6 @@
     }
   });
 
-  /* Sync light/dark theme from parent if in iframe */
   if (inIframe) {
     window.addEventListener('message', e => {
       if (e.data === 'theme:light') document.body.classList.add('light');
@@ -374,6 +400,25 @@
     });
     window.parent.postMessage('proj-ready', '*');
   }
+
+/* ── LANGUAGE (EN / 中文) ─────────────────────────────────────── */
+function applyLang(lang) {
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  document.querySelectorAll('[data-zh]').forEach(el => {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+  });
+}
+
+  (function () {
+    let lang = 'en';
+    try { lang = localStorage.getItem('lang') || 'en'; } catch (_) {}
+    applyLang(lang);
+    window.addEventListener('message', e => {
+      if (e.data === 'lang:zh') applyLang('zh');
+      if (e.data === 'lang:en') applyLang('en');
+    });
+  })();
 </script>
 </body>
 </html>
