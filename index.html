@@ -1135,9 +1135,13 @@
       <div class="sec-rule"></div>
     </div>
 
-    <p class="about-lead reveal" data-zh="我是一個喜歡搞懂智慧系統如何運作的學生，習慣用實驗檢驗想法，並不斷問為什麼。">I am a student who loves finding out how intelligent systems work. I learn best by testing an idea and asking why.</p>
+    <p class="about-lead reveal" data-zh="哈嘍！我是中原大學智慧運算與大數據學士班大三生，目前對 EEG 腦電波圖分析、量子計算、機器學習有興趣！">Hello! I am a third-year student in the ICBD undergraduate program at Chung Yuan Christian University, currently interested in EEG analysis, quantum computing, and machine learning!</p>
 
-    <p class="contact-note reveal" data-zh="歡迎聊聊 AI、量子運算，或任何你正在學的東西，寄信或透過照片旁的連結都可以。">Always happy to talk about AI, quantum computing, or anything you are learning. Email me or use the links near my photo.</p>
+    <p class="about-intro reveal" data-zh="最近在學量子力學，希望可以做應用於量子雷達的材料模擬研究，目前的思考方向是用強化學習以及 Flow Matching。">Lately I have been learning quantum mechanics. I hope to research materials simulation for quantum radar, and I am currently exploring reinforcement learning and Flow Matching as approaches.</p>
+
+    <p class="about-intro reveal" data-zh="也在研究 AI for Science Research 的 Agent Skill 好用工具，以及 Obsidian 專題管理。">I am also looking into useful Agent Skill tools for AI for Science research, and into managing research projects with Obsidian.</p>
+
+    <p class="contact-note reveal" data-zh="持續學習中 &amp;gt;.&amp;lt;，有興趣可以聊聊！">Still learning &gt;.&lt; If any of this interests you, let's chat!</p>
   </section>
 
   <!-- RESEARCH -->
@@ -1199,7 +1203,7 @@
         <img class="p-thumb" src="assets/covers/sars-cov-2.svg" alt="" loading="lazy">
         <h3 class="p-title" data-zh="SARS-CoV-2 譜系分類">SARS-CoV-2 Lineage Classification</h3>
         <div class="p-tags"><span class="tag">Quantum ML</span><span class="tag">Bioinformatics</span><span class="tag">Python</span></div>
-        <p class="p-desc" data-zh="以量子核方法分類新冠病毒 Spike 蛋白譜系，並與古典方法嚴格對照，如實回報結果。">Classifying SARS-CoV-2 Spike lineages with quantum kernels, compared rigorously against classical methods, with honest reporting of the result.</p>
+        <p class="p-desc" data-zh="以量子核方法分類新冠病毒 Spike 蛋白譜系，並與古典方法嚴格對照，如實回報結果。論文已被 QAIO 2027 接受。">Classifying SARS-CoV-2 Spike lineages with quantum kernels, compared rigorously against classical methods, with honest reporting of the result. Paper accepted at QAIO 2027.</p>
         <button class="p-link" data-project="project/sars-cov-2-lineage.html" data-zh="查看 →">View →</button>
       </div>
 
@@ -1223,6 +1227,16 @@
     </div>
 
     <div class="p-grid news-list">
+      <div class="p-card reveal">
+        <div class="p-media">
+          <img class="p-thumb" src="assets/covers/qaio-paper.svg" alt="" loading="lazy">
+          <div class="p-date" data-zh="2027 年 2 月 23–25 日 · 馬爾他">Feb 23–25, 2027 · Malta</div>
+        </div>
+        <h3 class="p-title" data-zh="SARS-CoV-2 論文獲 QAIO 2027 接受">SARS-CoV-2 Paper Accepted at QAIO 2027</h3>
+        <div class="p-tags"><span class="tag">Paper</span><span class="tag">Quantum ML</span></div>
+        <p class="p-desc" data-zh="論文 SpikePQK 已被量子人工智慧與最佳化工作坊接受為 Full Paper，將在馬爾他發表。">The paper SpikePQK was accepted as a Full Paper at the Workshop on Quantum Artificial Intelligence and Optimization, to be presented in Malta.</p>
+        <button class="p-link" data-project="project/news-qaio-2027.html" data-share="#news/qaio-2027" data-zh="閱讀 →">Read →</button>
+      </div>
       <div class="p-card reveal">
         <div class="p-media">
           <img class="p-thumb" src="assets/covers/award-openvino.svg" alt="" loading="lazy">
@@ -1686,7 +1700,7 @@
   });
 
   /* deep link: #news/<slug> opens that news page */
-  const NEWS = { 'openvino-2025': 'project/news-openvino-2025.html' };
+  const NEWS = { 'qaio-2027': 'project/news-qaio-2027.html', 'openvino-2025': 'project/news-openvino-2025.html' };
   function openFromHash() {
     const m = location.hash.match(/^#news\/(.+)$/);
     if (m && NEWS[m[1]]) openModal(NEWS[m[1]]);
